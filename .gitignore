@@ -1,0 +1,48 @@
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+downloads/
+lib/
+lib64/
+wheels/
+share/python-wheels/
+MANIFEST
+*.egg-info/
+
+pip-log.txt
+pip-delete-this-directory.txt
+
+.cache
+*.log
+
+# RabbitMQ
+mnesia/
+rabbitmq/
+rabbitmq-data/
+
+# Environments
+.env
+
+# PyCharm
+.idea/
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+.vscode/**
+!.vscode/extensions.json
+!.vscode/rabbit
+!rabbit-example.code-workspace
+
+*.
