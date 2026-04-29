@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-russian",
+    "ms-azuretools.vscode-docker",
+    "tamasfe.even-better-toml",
+    "ahmadalli.vscode-nginx-conf",
+    "redhat.vscode-yaml",
+    "editorconfig.editorconfig",
+    "fastapilabs.fastapi-vscode",
+    "charliermarsh.ruff",
+    "ms-python.python",
+    "ms-python.debugpy",
+    "ms-python.vscode-python-envs"
+  ]
+}
