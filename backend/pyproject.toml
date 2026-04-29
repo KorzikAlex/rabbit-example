@@ -20,7 +20,6 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [dependency-groups]
-dev = ["ruff>=0.15.12"]
 
 [tool.uv]
 package = true
