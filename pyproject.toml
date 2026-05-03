@@ -1,7 +1,11 @@
 [project]
 name = "rabbit-example"
 version = "0.1.0"
+description = "This is a rabbit example for FastAPI. It is used to run the FastAPI application and worker."
 requires-python = ">=3.12"
+authors = [{ name = "Korshkov Alexander" }]
+license = { text = "MIT" }
+
 dependencies = []
 
 [tool.uv.workspace]
@@ -12,3 +16,6 @@ dev = [
     "lefthook>=2.1.6",
     "ruff>=0.15.12"
 ]
+
+[tool.fastapi]
+entrypoint = "backend.main:app"
