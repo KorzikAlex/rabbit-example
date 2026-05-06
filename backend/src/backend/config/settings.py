@@ -7,7 +7,7 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ENV_FILE = Path(__file__, "../../../.env").resolve()
+ENV_FILE = Path(__file__).resolve().parents[4] / ".env"
 """
 Путь к файлу .env,
 который будет использоваться
@@ -48,4 +48,14 @@ class Settings(BaseSettings):
     rabbitmq_password: str = Field(validation_alias="RABBITMQ_DEFAULT_PASS")
     """
     Пароль для подключения к RabbitMQ.
+    """
+
+    log_level: str = Field(default="INFO", validation_alias="LOG_LEVEL")
+    """
+    Уровень логирования для приложения.
+    """
+
+    log_file: str = Field(default="app.log", validation_alias="LOG_FILE")
+    """
+    Имя файла для логирования приложения.
     """
