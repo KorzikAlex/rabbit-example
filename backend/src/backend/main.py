@@ -1,20 +1,14 @@
-from fastapi import FastAPI
+#!/usr/bin/env python
+"""
+Главный файл приложения FastAPI, который определяет маршруты и запускает сервер.
+"""
 
-from functools import lru_cache
+from fastapi import Depends, FastAPI
+# import uvicorn
 
-from .config.settings import Settings
-
-
-@lru_cache()
-def get_settings() -> Settings:
-    """
-    Функция для получения настроек приложения.
-    Использует декоратор lru_cache для кэширования результата,
-    чтобы избежать повторного создания объекта настроек при каждом вызове.
-    :return: Объект настроек приложения.
-    """
-    return Settings()
-
+from .pika_client import PikaClient, get_pika_client
+from .logger import logger
+from .schemas import MessageIn
 
 app = FastAPI()
 """
@@ -24,10 +18,26 @@ app = FastAPI()
 """
 
 
-@app.get("/")
-async def hello_world() -> dict[str, str]:
-    return {"message": "Hello, World!"}
+@app.post(path="/send")
+def post_message(
+    payload: MessageIn,
+    client: PikaClient = Depends(get_pika_client),
+) -> None:
+    """
+    Функция для отправки сообщения в очередь RabbitMQ.
+    :param client: Экземпляр PikaClient, который будет использоваться для отправки сообщения.
+    :param payload: Сообщение, которое нужно отправить.
+    """
+    client.publish(message=payload.message, routing_key=payload.routing_key)
+    logger.info(f"Message sent: {payload.message} to {payload.routing_key}")
 
 
-if __name__ == "__main__":
-    pass
+# def main() -> None:
+#     """
+#     Функция для запуска приложения FastAPI с помощью uvicorn.
+#     """
+#     uvicorn.run(app=app, host="0.0.0.0", port=8000)
+#
+#
+# if __name__ == "__main__":
+#     main()
