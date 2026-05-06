@@ -6,7 +6,7 @@
 from fastapi import Depends, FastAPI
 # import uvicorn
 
-from .pika_client import PikaClient, get_pika_client
+from common.pika_client import PikaClient, get_pika_client
 from .logger import logger
 from .schemas import MessageIn
 
@@ -16,7 +16,6 @@ app = FastAPI()
 который будет использоваться
 для определения маршрутов и обработки запросов.
 """
-
 
 @app.post(path="/send")
 def post_message(
@@ -29,15 +28,6 @@ def post_message(
     :param payload: Сообщение, которое нужно отправить.
     """
     client.publish(message=payload.message, routing_key=payload.routing_key)
-    logger.info(f"Message sent: {payload.message} to {payload.routing_key}")
-
-
-# def main() -> None:
-#     """
-#     Функция для запуска приложения FastAPI с помощью uvicorn.
-#     """
-#     uvicorn.run(app=app, host="0.0.0.0", port=8000)
-#
-#
-# if __name__ == "__main__":
-#     main()
+    info_message = f"Message sent: {payload.message} to {payload.routing_key}"
+    logger.info(info_message)
+    print(info_message)

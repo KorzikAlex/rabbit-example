@@ -4,7 +4,7 @@
 
 from functools import lru_cache
 
-from backend.config.settings import Settings
+from .settings import Settings
 
 
 @lru_cache()
@@ -18,3 +18,4 @@ def get_settings() -> Settings:
     :return: Объект настроек приложения.
     """
     return Settings()
+

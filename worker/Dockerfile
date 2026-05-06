@@ -20,6 +20,7 @@ FROM base AS deps
 COPY uv.lock pyproject.toml .python-version ./
 
 COPY worker/pyproject.toml worker/pyproject.toml
+COPY common/pyproject.toml common/pyproject.toml
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project --package worker
@@ -27,6 +28,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM deps AS build
 
 COPY ./worker ./worker
+COPY ./common ./common
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --package worker
@@ -38,4 +40,4 @@ WORKDIR /app
 COPY --from=build /app .
 ENV PATH="/app/.venv/bin:$PATH"
 
-CMD ["python", "-m", "worker.src.worker"]
+CMD ["worker"]

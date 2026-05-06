@@ -17,8 +17,7 @@ ENV_FILE = Path(__file__).resolve().parents[4] / ".env"
 
 class Settings(BaseSettings):
     """
-    Класс настроек, который может быть расширен
-    для хранения различных конфигурационных параметров приложения.
+    Класс настроек, общий для backend и worker.
     """
 
     model_config = SettingsConfigDict(
@@ -59,3 +58,5 @@ class Settings(BaseSettings):
     """
     Имя файла для логирования приложения.
     """
+
+

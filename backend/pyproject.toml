@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.13.3",
     "pydantic-settings>=2.14.0",
     "uvicorn[standard]>=0.46.0",
+    "common>=0.1.0",
 ]
 
 [tool.uv]
@@ -19,5 +20,3 @@ package = true
 
 [tool.fastapi]
 entrypoint = "backend.main:app"
-
-

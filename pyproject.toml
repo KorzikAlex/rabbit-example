@@ -9,13 +9,19 @@ license = { text = "MIT" }
 dependencies = []
 
 [tool.uv.workspace]
-members = ["backend", "worker"]
+members = ["backend", "worker", "common"]
+
+[tool.uv.sources]
+common = { workspace = true }
 
 [dependency-groups]
 dev = [
   "lefthook>=2.1.6",
   "ruff>=0.15.12"
 ]
+
+[project.scripts]
+worker = "worker.main:main"
 
 [tool.fastapi]
 entrypoint = "backend.main:app"

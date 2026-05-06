@@ -20,6 +20,7 @@ FROM base AS deps
 COPY uv.lock pyproject.toml .python-version ./
 
 COPY backend/pyproject.toml backend/pyproject.toml
+COPY common/pyproject.toml common/pyproject.toml
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project --package backend
@@ -27,6 +28,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM deps AS build
 
 COPY ./backend ./backend
+COPY ./common ./common
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --package backend

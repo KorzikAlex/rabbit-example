@@ -2,19 +2,14 @@
 Клиент для взаимодействия с RabbitMQ с помощью библиотеки Pika.
 """
 
-from time import sleep
+from logging import getLogger
 from typing import Callable
 
-from pika import (
-    ConnectionParameters,
-    PlainCredentials,
-    BlockingConnection,
-)
+from pika import BlockingConnection, ConnectionParameters, PlainCredentials
 from pika.adapters.blocking_connection import BlockingChannel
 from pika.spec import Basic, BasicProperties
 
-from backend.config import Settings
-from backend.logger import logger
+from ..config import Settings
 
 
 def _declare_queue(
@@ -33,40 +28,18 @@ def _declare_queue(
     )
 
 
-def _callback(
-    ch: BlockingChannel,
-    method: Basic.Deliver,
-    properties: BasicProperties,
-    body: bytes,
-) -> None:
-    """
-    Функция обратного вызова для обработки полученных сообщений из RabbitMQ.
-    :param ch: Канал, который будет использоваться для обработки сообщения.
-    :param method: Метод доставки, который содержит информацию о доставке сообщения, такую как delivery_tag.
-    :param properties: Свойства сообщения, которые могут содержать дополнительные метаданные о сообщении.
-    :param body: Тело сообщения в виде байтов, которое было получено из RabbitMQ.
-    Обычно это будет строка, закодированная в байты.
-    :return: None
-    """
-    res = body.decode(encoding="utf-8")
-    print(f" [x] Received {res}")
-    sleep(body.count(b"."))
-    print(" [x] Done")
-    ch.basic_ack(delivery_tag=method.delivery_tag)
-
-
 class PikaClient:
     """
     Класс для взаимодействия с RabbitMQ с помощью библиотеки Pika.
     """
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings):
         """
         Инициализация PikaClient с настройками для подключения к RabbitMQ.
         :param settings:
         """
         self._settings = settings
-        self._logger = logger
+        self._logger = getLogger(self.__class__.__name__)
 
     def _connection_parameters(self) -> ConnectionParameters:
         """
@@ -78,13 +51,11 @@ class PikaClient:
             password=self._settings.rabbitmq_password,
         )
 
-        connection_params = ConnectionParameters(
+        return ConnectionParameters(
             host=self._settings.rabbitmq_host,
             port=self._settings.rabbitmq_port,
             credentials=credentials,
         )
-
-        return connection_params
 
     def publish(
         self,
@@ -109,14 +80,14 @@ class PikaClient:
                 body=message.encode("utf-8"),
                 properties=properties,
             )
-            self._logger.info(f"Message published: {message} to {routing_key}")
-        except Exception as e:
-            self._logger.error(f"Failed to publish message: {e}")
+            self._logger.info("Message sent: %s to %s", message, routing_key)
+        except Exception as exc:
+            self._logger.error("Error sending %s to %s: %s", message, routing_key, exc)
         finally:
             if connection.is_open:
                 connection.close()
 
-    def consume(self, queue: str, callback: Callable = _callback) -> None:
+    def consume(self, queue: str, callback: Callable) -> None:
         """
         Функция для потребления сообщений из RabbitMQ.
         :param queue: Строка, которая указывает, из какой очереди RabbitMQ будут потребляться сообщения.
@@ -134,6 +105,10 @@ class PikaClient:
         )
         try:
             channel.start_consuming()
+        except KeyboardInterrupt:
+            self._logger.info("Stopping consuming from queue: %s", queue)
         finally:
             if connection.is_open:
                 connection.close()
+
+

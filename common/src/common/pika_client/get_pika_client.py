@@ -4,7 +4,7 @@
 
 from functools import lru_cache
 
-from backend.config import get_settings
+from ..config import get_settings
 from .pika_client import PikaClient
 
 
@@ -15,3 +15,4 @@ def get_pika_client() -> PikaClient:
     :return: Экземпляр PikaClient, который будет использоваться для взаимодействия с RabbitMQ.
     """
     return PikaClient(get_settings())
+

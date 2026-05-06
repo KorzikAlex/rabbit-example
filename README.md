@@ -41,6 +41,9 @@ cp .env.example .env
 
 ## Запуск в Docker Compose
 
+В .env файле RABBITMQ_HOST должен быть установлен на `rabbitmq`,
+так как это имя сервиса, определенное в `docker-compose.yaml`.
+
 ```shell
 docker compose up --build
 ```
@@ -63,11 +66,22 @@ Services:
 uv sync --all-packages
 ```
 
-- Запустить RabbitMQ, согласно документации для вашей операционной системы.
+- В .env файле RABBITMQ_HOST должен быть установлен на `localhost` или `127.0.0.1`.
+
+- Запустить RabbitMQ, согласно документации для вашей операционной системы ИЛИ поднимите docker контейнер с RabbitMQ:
+
+```shell
+docker compose up rabbitmq
+```
 
 - Активируйте виртуальное окружение (.venv) и запустите FastAPI сервер:
 
 ```shell
-backend
+uv run --package backend fastapi dev
 ```
 
+- Запустите worker из корня:
+
+```shell
+uv run --package worker worker
+```
