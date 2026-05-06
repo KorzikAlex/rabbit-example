@@ -1,4 +1,18 @@
+"""
+Модуль для управления настройками приложения.
+"""
+
+from pathlib import Path
+
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ENV_FILE = Path(__file__, "../../../.env").resolve()
+"""
+Путь к файлу .env,
+который будет использоваться
+для загрузки переменных окружения (локально).
+"""
 
 
 class Settings(BaseSettings):
@@ -6,4 +20,32 @@ class Settings(BaseSettings):
     Класс настроек, который может быть расширен
     для хранения различных конфигурационных параметров приложения.
     """
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+    model_config = SettingsConfigDict(
+        env_file=ENV_FILE,
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+    )
+    """
+    Конфигурация для загрузки переменных окружения из файла .env.
+    """
+
+    rabbitmq_host: str = Field(default="127.0.0.1", validation_alias="RABBITMQ_HOST")
+    """
+    Адрес хоста RabbitMQ, который будет использоваться для подключения.
+    """
+
+    rabbitmq_port: int = Field(default=5672, validation_alias="RABBITMQ_PORT")
+    """
+    Порт RabbitMQ, который будет использоваться для подключения.
+    """
+
+    rabbitmq_username: str = Field(validation_alias="RABBITMQ_DEFAULT_USER")
+    """
+    Имя пользователя для подключения к RabbitMQ.
+    """
+
+    rabbitmq_password: str = Field(validation_alias="RABBITMQ_DEFAULT_PASS")
+    """
+    Пароль для подключения к RabbitMQ.
+    """
