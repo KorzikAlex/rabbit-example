@@ -26,7 +26,7 @@
 - [RabbitMQ](https://www.rabbitmq.com/download.html)
 - [Пакетный менеджер uv](https://docs.astral.sh/uv/getting-started/installation/)
 
-### Действия
+### Предварительные Действия
 
 Склонировать репозиторий
 ```shell
@@ -46,10 +46,15 @@ docker compose up --build
 ```
 
 После запуска доступны следующие сервисы:
+
+GUI Management:
 - **RabbitMQ Management UI:** http://127.0.0.1:15672
-- **RabbitMQ Server:** amqp://127.0.0.1:5672
+- **FastAPI Docs:** http://127.0.0.1:8000/docs
+
+Services:
 - **Nginx:** http://127.0.0.1:8080
 - **FastAPI:** http://127.0.0.1:8000
+- **RabbitMQ:** amqp://127.0.0.1:5672
 
 ## Локальный запуск
 
@@ -61,8 +66,9 @@ uv sync --all-packages
 
 - Запустить RabbitMQ, согласно документации для вашей операционной системы.
 
-- Запустить FastAPI приложение
+- Активируйте виртуальное окружение (.venv) и запустите FastAPI сервер:
 
 ```shell
-fastapi dev
+backend
 ```
+
