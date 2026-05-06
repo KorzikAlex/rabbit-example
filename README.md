@@ -52,7 +52,6 @@ GUI Management:
 - **FastAPI Docs:** http://127.0.0.1:8000/docs
 
 Services:
-- **Nginx:** http://127.0.0.1:8080
 - **FastAPI:** http://127.0.0.1:8000
 - **RabbitMQ:** amqp://127.0.0.1:5672
 
