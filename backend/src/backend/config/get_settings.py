@@ -1,6 +1,7 @@
 """
 Модуль для получения настроек приложения.
 """
+
 from functools import lru_cache
 
 from backend.config.settings import Settings
