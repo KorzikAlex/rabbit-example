@@ -126,7 +126,7 @@ class PikaClient:
         """
         connection = BlockingConnection(self._connection_parameters())
         channel = connection.channel()
-        _declare_queue(channel)
+        _declare_queue(channel=channel, queue_name=queue)
 
         channel.basic_consume(
             queue=queue,
