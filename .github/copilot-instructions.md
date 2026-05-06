@@ -79,7 +79,7 @@ The project has three main runtime parts:
 - Prefer docstrings for public modules, classes, and functions when the intent is not obvious.
 
 ## Implementation preferences
-- Prefer composition over inheritance.
+- Prefer composition to inheritance.
 - Prefer small modules over large ones.
 - Prefer explicit payload schemas over loosely structured dictionaries.
 - Prefer straightforward control flow over clever code.
