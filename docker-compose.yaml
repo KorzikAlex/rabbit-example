@@ -51,6 +51,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
 
 #  nginx:
 #    image: nginx:1.30.0-alpine3.23-slim

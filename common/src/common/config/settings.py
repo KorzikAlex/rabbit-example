@@ -59,4 +59,9 @@ class Settings(BaseSettings):
     Имя файла для логирования приложения.
     """
 
+    worker_queue: str = Field(default="string", validation_alias="WORKER_QUEUE")
+    """
+    Имя очереди, которую слушает worker.
+    """
+
 

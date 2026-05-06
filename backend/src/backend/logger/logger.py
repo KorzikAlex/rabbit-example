@@ -12,8 +12,6 @@ logging.basicConfig(
     level=get_settings().log_level,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
-    filename=get_settings().log_file,
-    filemode="w",
 )
 
 logger = logging.getLogger(__name__)
