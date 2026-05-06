@@ -19,3 +19,5 @@ package = true
 
 [tool.fastapi]
 entrypoint = "backend.main:app"
+
+

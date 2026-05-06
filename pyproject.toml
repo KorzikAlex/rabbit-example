@@ -13,8 +13,8 @@ members = ["backend", "worker"]
 
 [dependency-groups]
 dev = [
-    "lefthook>=2.1.6",
-    "ruff>=0.15.12"
+  "lefthook>=2.1.6",
+  "ruff>=0.15.12"
 ]
 
 [tool.fastapi]
